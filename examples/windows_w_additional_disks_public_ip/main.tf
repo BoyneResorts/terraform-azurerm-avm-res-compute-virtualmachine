@@ -62,7 +62,9 @@ resource "random_integer" "zone_index" {
 resource "azurerm_resource_group" "this_rg" {
   location = local.deployment_region
   name     = module.naming.resource_group.name_unique
-  tags     = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "b09110ad-db3e-471e-92a5-514f4c0f3cb2"
+  })
 }
 
 module "vm_sku" {
@@ -171,7 +173,9 @@ module "avm_res_keyvault_vault" {
       principal_id               = data.azurerm_client_config.current.object_id
     }
   }
-  tags = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "d1b3a1dc-2f8c-4475-be12-6f1b6bb4fcec"
+  })
   wait_for_rbac_before_secret_operations = {
     create = "60s"
   }
@@ -185,6 +189,9 @@ resource "azurerm_managed_disk" "this" {
   storage_account_type = "Premium_LRS"
   disk_size_gb         = 128
   zone                 = random_integer.zone_index.result
+  tags = {
+    yor_trace = "dd978677-ab7c-4bae-9ceb-7347cdefc87c"
+  }
 }
 
 

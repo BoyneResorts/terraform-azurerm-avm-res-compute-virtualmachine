@@ -37,10 +37,12 @@ resource "azurerm_windows_virtual_machine" "this" {
   reboot_setting                                         = var.reboot_setting
   secure_boot_enabled                                    = var.secure_boot_enabled
   source_image_id                                        = var.source_image_resource_id
-  tags                                                   = local.tags
-  timezone                                               = var.timezone
-  user_data                                              = var.user_data
-  virtual_machine_scale_set_id                           = var.virtual_machine_scale_set_resource_id
+  tags = merge(local.tags, {
+    yor_trace = "dc8b3ab9-b34a-4b54-ab05-af4e930560d7"
+  })
+  timezone                     = var.timezone
+  user_data                    = var.user_data
+  virtual_machine_scale_set_id = var.virtual_machine_scale_set_resource_id
   #vm_agent_platform_updates_enabled                      = var.vm_agent_platform_updates_enabled #uncomment this in the event that the field is corrected in ARM to not be readonly
   vtpm_enabled = var.vtpm_enabled
   zone         = var.zone

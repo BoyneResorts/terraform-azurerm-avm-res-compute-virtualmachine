@@ -62,7 +62,9 @@ resource "random_integer" "zone_index" {
 resource "azurerm_resource_group" "this_rg" {
   location = local.deployment_region
   name     = module.naming.resource_group.name_unique
-  tags     = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "efdcf270-25a5-4c83-aa00-f8106a4c9d38"
+  })
 }
 
 module "vm_sku" {
@@ -157,7 +159,9 @@ resource "azurerm_user_assigned_identity" "example_identity" {
   location            = azurerm_resource_group.this_rg.location
   name                = module.naming.user_assigned_identity.name_unique
   resource_group_name = azurerm_resource_group.this_rg.name
-  tags                = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "03cfeea7-8212-42b8-8d97-c5059462e79e"
+  })
 }
 
 #create a keyvault for storing the credential with RBAC for the deployment user
@@ -180,7 +184,9 @@ module "avm_res_keyvault_vault" {
       principal_id               = data.azurerm_client_config.current.object_id
     }
   }
-  tags = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "d196bc63-9804-4b9d-852c-76af6805107d"
+  })
   wait_for_rbac_before_secret_operations = {
     create = "60s"
   }
@@ -192,7 +198,9 @@ resource "azurerm_log_analytics_workspace" "this_workspace" {
   resource_group_name = azurerm_resource_group.this_rg.name
   retention_in_days   = 30
   sku                 = "PerGB2018"
-  tags                = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "cb80a9d8-ec4c-44f1-85f3-c13033552396"
+  })
 }
 
 data "azurerm_key_vault" "this" {

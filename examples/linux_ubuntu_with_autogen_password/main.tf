@@ -61,7 +61,9 @@ resource "random_integer" "zone_index" {
 resource "azurerm_resource_group" "this_rg" {
   location = local.deployment_region
   name     = module.naming.resource_group.name_unique
-  tags     = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "1299da88-2e33-41be-b6c1-0d037f647052"
+  })
 }
 
 module "vm_sku" {
@@ -155,7 +157,9 @@ resource "azurerm_user_assigned_identity" "example_identity" {
   location            = azurerm_resource_group.this_rg.location
   name                = module.naming.user_assigned_identity.name_unique
   resource_group_name = azurerm_resource_group.this_rg.name
-  tags                = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "1477769f-c0c7-4704-8f12-c30c199ce041"
+  })
 }
 
 resource "random_password" "admin_password" {
@@ -187,7 +191,9 @@ module "avm_res_keyvault_vault" {
       principal_id               = data.azurerm_client_config.current.object_id
     }
   }
-  tags = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "12b7614b-7dbe-45de-9640-80915c90692d"
+  })
   wait_for_rbac_before_key_operations = {
     create = "60s"
   }

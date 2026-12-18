@@ -6,7 +6,9 @@ resource "azurerm_dev_test_global_vm_shutdown_schedule" "this" {
   timezone              = each.value.timezone
   virtual_machine_id    = local.virtualmachine_resource_id
   enabled               = each.value.enabled
-  tags                  = each.value.tags
+  tags = merge(each.value.tags, {
+    yor_trace = "892b98b3-5faa-4944-a1f1-d772e17435b1"
+  })
 
   notification_settings {
     enabled         = each.value.notification_settings.enabled

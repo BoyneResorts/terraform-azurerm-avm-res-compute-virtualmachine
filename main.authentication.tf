@@ -32,8 +32,10 @@ resource "azurerm_key_vault_secret" "admin_password" {
   content_type    = local.credentials_key_vault_config.secret_configuration.content_type
   expiration_date = local.generated_secret_expiration_date_utc
   not_before_date = local.credentials_key_vault_config.secret_configuration.not_before_date
-  tags            = local.credentials_key_vault_config.secret_configuration.tags != {} ? local.credentials_key_vault_config.secret_configuration.tags : var.tags
-  value           = coalesce(local.admin_password_windows, local.admin_password_linux, "notset")
+  tags = merge(local.credentials_key_vault_config.secret_configuration.tags != {} ? local.credentials_key_vault_config.secret_configuration.tags : var.tags, {
+    yor_trace = "6c7f2e6e-2060-4e6d-8f39-d12e47bad03c"
+  })
+  value = coalesce(local.admin_password_windows, local.admin_password_linux, "notset")
 
   lifecycle {
     ignore_changes = [expiration_date]
@@ -58,8 +60,10 @@ resource "azurerm_key_vault_secret" "admin_ssh_key" {
   content_type    = local.credentials_key_vault_config.secret_configuration.content_type
   expiration_date = local.generated_secret_expiration_date_utc
   not_before_date = local.credentials_key_vault_config.secret_configuration.not_before_date
-  tags            = local.credentials_key_vault_config.secret_configuration.tags != {} ? local.credentials_key_vault_config.secret_configuration.tags : var.tags
-  value           = local.admin_ssh_key_secret_value
+  tags = merge(local.credentials_key_vault_config.secret_configuration.tags != {} ? local.credentials_key_vault_config.secret_configuration.tags : var.tags, {
+    yor_trace = "b81a4451-abb5-48b9-9e6b-7e9641bb0091"
+  })
+  value = local.admin_ssh_key_secret_value
 
   lifecycle {
     ignore_changes = [expiration_date]

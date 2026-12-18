@@ -71,7 +71,9 @@ resource "random_integer" "zone_index" {
 resource "azurerm_resource_group" "this_rg" {
   location = local.deployment_region
   name     = module.naming.resource_group.name_unique
-  tags     = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "fdf61288-b038-452e-ac14-1be4a9815f0a"
+  })
 }
 
 module "vm_sku" {
@@ -166,7 +168,9 @@ resource "azurerm_user_assigned_identity" "example_identity" {
   location            = azurerm_resource_group.this_rg.location
   name                = module.naming.user_assigned_identity.name_unique
   resource_group_name = azurerm_resource_group.this_rg.name
-  tags                = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "983f623e-2669-4184-a75d-a5db70a7868e"
+  })
 }
 
 data "azuread_service_principal" "backup_service_app" {
@@ -201,7 +205,9 @@ module "avm_res_keyvault_vault" {
       principal_id               = data.azuread_service_principal.backup_service_app.object_id
     }
   }
-  tags = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "b2904a26-9790-49d0-a32b-1e2a24aabe11"
+  })
   wait_for_rbac_before_secret_operations = {
     create = "60s"
   }
@@ -213,7 +219,9 @@ resource "azurerm_log_analytics_workspace" "this_workspace" {
   resource_group_name = azurerm_resource_group.this_rg.name
   retention_in_days   = 30
   sku                 = "PerGB2018"
-  tags                = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "f1abcb57-23f7-4d3d-be4e-658ab0a15ba9"
+  })
 }
 
 data "azurerm_key_vault" "this" {
@@ -231,6 +239,9 @@ resource "azurerm_recovery_services_vault" "test_vault" {
 
   identity {
     type = "SystemAssigned"
+  }
+  tags = {
+    yor_trace = "e3e18391-221d-4378-bbb5-dbe12c2a5f3b"
   }
 }
 
@@ -273,6 +284,9 @@ resource "azurerm_maintenance_configuration" "test_maintenance_config" {
 
   lifecycle {
     ignore_changes = [window[0].start_date_time]
+  }
+  tags = {
+    yor_trace = "51b5ba73-8d96-4a8f-8494-6c4067bf7829"
   }
 }
 

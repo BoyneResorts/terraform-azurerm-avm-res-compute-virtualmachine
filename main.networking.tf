@@ -14,8 +14,10 @@ resource "azurerm_public_ip" "virtualmachine_public_ips" {
   ip_version              = var.public_ip_configuration_details.ip_version
   sku                     = var.public_ip_configuration_details.sku
   sku_tier                = var.public_ip_configuration_details.sku_tier
-  tags                    = var.public_ip_configuration_details.tags != null && var.public_ip_configuration_details != {} ? var.public_ip_configuration_details.tags : local.tags
-  zones                   = var.public_ip_configuration_details.zones #var.zone != null ? [var.zone] : [] #
+  tags = merge(var.public_ip_configuration_details.tags != null && var.public_ip_configuration_details != {} ? var.public_ip_configuration_details.tags : local.tags, {
+    yor_trace = "a989fbdc-a0c4-4eec-86b0-09c91ab7e782"
+  })
+  zones = var.public_ip_configuration_details.zones #var.zone != null ? [var.zone] : [] #
 }
 
 
@@ -31,7 +33,9 @@ resource "azurerm_network_interface" "virtualmachine_network_interfaces" {
   edge_zone                      = var.edge_zone #each.value.edge_zone
   internal_dns_name_label        = each.value.internal_dns_name_label
   ip_forwarding_enabled          = each.value.ip_forwarding_enabled
-  tags                           = each.value.tags != null && each.value.tags != {} ? each.value.tags : local.tags
+  tags = merge(each.value.tags != null && each.value.tags != {} ? each.value.tags : local.tags, {
+    yor_trace = "5456260b-98e9-4664-934c-d48f9a915b28"
+  })
 
   dynamic "ip_configuration" {
     for_each = each.value.ip_configurations
