@@ -66,7 +66,9 @@ resource "random_integer" "zone_index" {
 resource "azurerm_resource_group" "this_rg" {
   location = local.deployment_region
   name     = module.naming.resource_group.name_unique
-  tags     = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "4a4396fe-dfe3-405e-ba0c-dd57543bd94c"
+  })
 }
 
 module "vm_sku" {
@@ -162,6 +164,9 @@ resource "azurerm_network_security_group" "remote" {
     source_address_prefix      = "*"
     source_port_range          = "*"
   }
+  tags = {
+    yor_trace = "d465ea89-e15b-4595-b83e-781f35bb8da1"
+  }
 }
 
 /* Uncomment this section if you would like to include a bastion resource with this example.
@@ -193,7 +198,9 @@ resource "azurerm_user_assigned_identity" "this" {
   location            = azurerm_resource_group.this_rg.location
   name                = module.naming.user_assigned_identity.name_unique
   resource_group_name = azurerm_resource_group.this_rg.name
-  tags                = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "41abee28-d562-4786-9167-62c9a1f0e541"
+  })
 }
 
 module "avm_res_keyvault_vault" {
@@ -232,7 +239,9 @@ module "avm_res_keyvault_vault" {
       principal_type             = "ServicePrincipal"
     }
   }
-  tags = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "f3dac1d5-cfca-4885-bf55-7d6e15421eaf"
+  })
   wait_for_rbac_before_secret_operations = {
     create = "60s"
   }
@@ -257,6 +266,9 @@ resource "azurerm_public_ip" "this" {
   sku                     = "Standard"
   sku_tier                = "Regional"
   zones                   = ["1", "2", "3"]
+  tags = {
+    yor_trace = "c847e3da-0c64-4ca3-ae05-905d69014ac3"
+  }
 }
 
 
@@ -264,7 +276,9 @@ resource "azurerm_public_ip" "this" {
 resource "azurerm_key_vault_certificate" "self_signed_winrm" {
   key_vault_id = module.avm_res_keyvault_vault.resource_id
   name         = try(format("%s-winrms-cert", module.naming.virtual_machine.name_unique))
-  tags         = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "a77fd492-e597-43e7-9d6f-8ff294072cd4"
+  })
 
   certificate_policy {
     issuer_parameters {

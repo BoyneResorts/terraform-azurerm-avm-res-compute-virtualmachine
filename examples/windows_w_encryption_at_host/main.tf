@@ -62,7 +62,9 @@ resource "random_integer" "zone_index" {
 resource "azurerm_resource_group" "this_rg" {
   location = local.deployment_region
   name     = module.naming.resource_group.name_unique
-  tags     = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "f05489a9-727b-4a72-b7be-317a283eb6d6"
+  })
 }
 
 module "vm_sku" {
@@ -157,7 +159,9 @@ resource "azurerm_user_assigned_identity" "test" {
   location            = azurerm_resource_group.this_rg.location
   name                = module.naming.user_assigned_identity.name_unique
   resource_group_name = azurerm_resource_group.this_rg.name
-  tags                = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "86800d6d-70b0-4501-a6ad-9370565e7829"
+  })
 }
 
 module "avm_res_keyvault_vault" {
@@ -204,7 +208,9 @@ module "avm_res_keyvault_vault" {
       principal_type             = "ServicePrincipal"
     }
   }
-  tags = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "f1b07daf-5d98-4eac-a391-8749a289a580"
+  })
   wait_for_rbac_before_key_operations = {
     create = "60s"
   }
@@ -218,7 +224,9 @@ resource "azurerm_disk_encryption_set" "this" {
   name                = module.naming.disk_encryption_set.name_unique
   resource_group_name = azurerm_resource_group.this_rg.name
   key_vault_key_id    = module.avm_res_keyvault_vault.keys_resource_ids.des_key.id
-  tags                = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "bf6b515d-b6c5-4f38-850f-22ba976a5035"
+  })
 
   identity {
     type         = "UserAssigned"

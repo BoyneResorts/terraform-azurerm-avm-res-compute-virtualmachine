@@ -62,7 +62,9 @@ resource "random_integer" "zone_index" {
 resource "azurerm_resource_group" "this_rg" {
   location = local.deployment_region
   name     = module.naming.resource_group.name_unique
-  tags     = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "fad4cebb-6b81-496e-93dd-6f091ecab1e7"
+  })
 }
 
 module "vm_sku" {
@@ -217,6 +219,9 @@ resource "azurerm_public_ip" "app_gw_pip" {
   resource_group_name = azurerm_resource_group.this_rg.name
   sku                 = "Standard"
   zones               = ["1", "2", "3"]
+  tags = {
+    yor_trace = "f103d64a-88ae-4214-bb64-9bdde7699be9"
+  }
 }
 
 resource "azurerm_application_gateway" "network" {
@@ -270,6 +275,9 @@ resource "azurerm_application_gateway" "network" {
     min_capacity = 2
     max_capacity = 5
   }
+  tags = {
+    yor_trace = "8b6cb12d-30d4-44e2-ba6e-03ec9f936e3d"
+  }
 }
 
 data "azurerm_client_config" "current" {}
@@ -293,7 +301,9 @@ module "avm_res_keyvault_vault" {
       principal_id               = data.azurerm_client_config.current.object_id
     }
   }
-  tags = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "45fd6c39-ec65-43d9-9a47-1129bc86ed06"
+  })
   wait_for_rbac_before_secret_operations = {
     create = "60s"
   }
@@ -335,6 +345,9 @@ resource "azurerm_application_security_group" "test_asg" {
   location            = azurerm_resource_group.this_rg.location
   name                = module.naming.application_security_group.name_unique
   resource_group_name = azurerm_resource_group.this_rg.name
+  tags = {
+    yor_trace = "5be580a8-5281-4a38-905f-69773637ed12"
+  }
 }
 
 

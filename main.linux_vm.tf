@@ -36,9 +36,11 @@ resource "azurerm_linux_virtual_machine" "this" {
   reboot_setting                                         = var.reboot_setting
   secure_boot_enabled                                    = var.secure_boot_enabled
   source_image_id                                        = var.source_image_resource_id
-  tags                                                   = local.tags
-  user_data                                              = var.user_data
-  virtual_machine_scale_set_id                           = var.virtual_machine_scale_set_resource_id
+  tags = merge(local.tags, {
+    yor_trace = "09653dbb-17d0-4880-b4bd-69e1cf4790a8"
+  })
+  user_data                    = var.user_data
+  virtual_machine_scale_set_id = var.virtual_machine_scale_set_resource_id
   #vm_agent_platform_updates_enabled                      = var.vm_agent_platform_updates_enabled
   vtpm_enabled = var.vtpm_enabled
   zone         = var.zone

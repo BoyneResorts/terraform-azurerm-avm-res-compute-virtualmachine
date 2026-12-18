@@ -62,7 +62,9 @@ resource "random_integer" "zone_index" {
 resource "azurerm_resource_group" "this_rg" {
   location = local.deployment_region
   name     = module.naming.resource_group.name_unique
-  tags     = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "92b7f492-7f15-4025-835a-82ae780fd50c"
+  })
 }
 
 module "vm_sku" {
@@ -190,7 +192,9 @@ module "avm_res_keyvault_vault" {
   secrets_value = {
     admin_password = random_password.admin_password.result
   }
-  tags = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "0869d54b-a5ee-4420-ab23-2f91900fbba2"
+  })
   wait_for_rbac_before_key_operations = {
     create = "60s"
   }
@@ -205,6 +209,9 @@ resource "azurerm_orchestrated_virtual_machine_scale_set" "this" {
   platform_fault_domain_count = 1
   resource_group_name         = azurerm_resource_group.this_rg.name
   zones                       = ["1", "2", "3"]
+  tags = {
+    yor_trace = "aa2e5885-5c3c-4607-be6d-88bbbd0618d9"
+  }
 }
 
 module "testvm" {

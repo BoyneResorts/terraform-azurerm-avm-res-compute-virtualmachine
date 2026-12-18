@@ -30,11 +30,13 @@ resource "azurerm_managed_disk" "this" {
   source_resource_id                = each.value.source_resource_id
   source_uri                        = each.value.source_uri
   storage_account_id                = each.value.storage_account_resource_id
-  tags                              = each.value.tags != null && each.value.tags != {} ? each.value.tags : local.tags
-  tier                              = each.value.tier
-  trusted_launch_enabled            = each.value.trusted_launch_enabled
-  upload_size_bytes                 = each.value.upload_size_bytes
-  zone                              = var.zone
+  tags = merge(each.value.tags != null && each.value.tags != {} ? each.value.tags : local.tags, {
+    yor_trace = "f4bae9d8-9afd-4e24-9320-369614f21a1b"
+  })
+  tier                   = each.value.tier
+  trusted_launch_enabled = each.value.trusted_launch_enabled
+  upload_size_bytes      = each.value.upload_size_bytes
+  zone                   = var.zone
 
   dynamic "encryption_settings" {
     for_each = each.value.encryption_settings

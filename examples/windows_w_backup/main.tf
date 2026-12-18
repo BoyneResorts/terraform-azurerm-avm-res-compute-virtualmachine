@@ -67,7 +67,9 @@ resource "random_integer" "zone_index" {
 resource "azurerm_resource_group" "this_rg" {
   location = local.deployment_region
   name     = module.naming.resource_group.name_unique
-  tags     = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "ab61eaa4-7969-4301-91ec-27235d296c3b"
+  })
 }
 
 module "vm_sku" {
@@ -140,6 +142,9 @@ resource "azurerm_public_ip" "bastionpip" {
   name                = "${module.naming.public_ip.name_unique}-bastion"
   resource_group_name = azurerm_resource_group.this_rg.name
   sku                 = "Standard"
+  tags = {
+    yor_trace = "426cab86-8c40-4ed0-b9ad-1509a37f3086"
+  }
 }
 
 resource "azurerm_bastion_host" "bastion" {
@@ -151,6 +156,9 @@ resource "azurerm_bastion_host" "bastion" {
     name                 = "${module.naming.bastion_host.name_unique}-ipconf"
     public_ip_address_id = azurerm_public_ip.bastionpip.id
     subnet_id            = module.vnet.subnets["AzureBastionSubnet"].resource_id
+  }
+  tags = {
+    yor_trace = "a720e32d-562d-429e-b85c-6730090868e3"
   }
 }
 #*/
@@ -176,7 +184,9 @@ module "avm_res_keyvault_vault" {
       principal_id               = data.azurerm_client_config.current.object_id
     }
   }
-  tags = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "9436e167-382d-4f3e-9826-1425fe31b36e"
+  })
   wait_for_rbac_before_secret_operations = {
     create = "60s"
   }
@@ -185,7 +195,9 @@ module "avm_res_keyvault_vault" {
 resource "azurerm_resource_group" "rsv_rg" {
   location = local.deployment_region
   name     = "${module.naming.resource_group.name_unique}-RSV-rg"
-  tags     = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "0dce9f5d-cbb5-4f44-bd73-a3f5fde76037"
+  })
 }
 
 resource "azapi_resource" "test_vault" {

@@ -10,7 +10,9 @@ resource "azurerm_virtual_machine_extension" "this" {
   protected_settings          = var.protected_settings
   provision_after_extensions  = var.provision_after_extensions
   settings                    = var.settings
-  tags                        = var.tags
+  tags = merge(var.tags, {
+    yor_trace = "db3f799c-aece-46a8-870f-9da795e2cd19"
+  })
 
   dynamic "protected_settings_from_key_vault" {
     for_each = var.protected_settings_from_key_vault != null ? [var.protected_settings_from_key_vault] : []

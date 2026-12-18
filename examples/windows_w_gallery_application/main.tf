@@ -67,7 +67,9 @@ resource "random_integer" "zone_index" {
 resource "azurerm_resource_group" "this_rg" {
   location = local.deployment_region
   name     = module.naming.resource_group.name_unique
-  tags     = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "12ef7f0a-4c5e-4417-8344-08dc262e04c7"
+  })
 }
 
 module "vm_sku" {
@@ -176,7 +178,9 @@ module "avm_res_keyvault_vault" {
       principal_id               = data.azurerm_client_config.current.object_id
     }
   }
-  tags = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "ee27f55a-03de-4421-8b0e-ab72b181f0cc"
+  })
   wait_for_rbac_before_secret_operations = {
     create = "60s"
   }
@@ -188,6 +192,9 @@ resource "azurerm_storage_account" "app_account" {
   location                 = azurerm_resource_group.this_rg.location
   name                     = module.naming.storage_account.name_unique
   resource_group_name      = azurerm_resource_group.this_rg.name
+  tags = {
+    yor_trace = "54590cc4-da89-44f6-a4c4-636d554ef26d"
+  }
 }
 
 resource "azurerm_storage_container" "app_container" {
@@ -211,7 +218,9 @@ resource "azurerm_shared_image_gallery" "app_gallery" {
   location            = azurerm_resource_group.this_rg.location
   name                = module.naming.shared_image_gallery.name_unique
   resource_group_name = azurerm_resource_group.this_rg.name
-  tags                = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "a0be7365-460b-4af0-8d51-38f4a435091b"
+  })
 }
 
 resource "azurerm_gallery_application" "app_gallery_sample" {
@@ -263,6 +272,9 @@ resource "azurerm_maintenance_configuration" "test_maintenance_config" {
 
   lifecycle {
     ignore_changes = [window[0].start_date_time]
+  }
+  tags = {
+    yor_trace = "053379ab-9063-4410-a68f-786810977609"
   }
 }
 

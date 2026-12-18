@@ -66,7 +66,9 @@ resource "random_integer" "zone_index" {
 resource "azurerm_resource_group" "this_rg" {
   location = local.deployment_region
   name     = module.naming.resource_group.name_unique
-  tags     = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "3f6013f5-c339-46ac-9119-7d980e5eee15"
+  })
 }
 
 module "vm_sku" {
@@ -135,7 +137,9 @@ module "vnet" {
 resource "azurerm_resource_group" "this_rg_secondary" {
   location = local.deployment_region
   name     = "${module.naming.resource_group.name_unique}-alt"
-  tags     = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "42de5816-110f-465d-ac90-10c1cea17785"
+  })
 }
 
 /* #uncomment these resources to enable bastion
@@ -166,7 +170,9 @@ resource "azurerm_user_assigned_identity" "example_identity" {
   location            = azurerm_resource_group.this_rg.location
   name                = module.naming.user_assigned_identity.name_unique
   resource_group_name = azurerm_resource_group.this_rg.name
-  tags                = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "b2660afb-8cd3-45c1-b5b8-aa863964ace2"
+  })
 }
 
 module "avm_res_keyvault_vault" {
@@ -213,7 +219,9 @@ module "avm_res_keyvault_vault" {
       principal_type             = "ServicePrincipal"
     }
   }
-  tags = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "27df5f9e-231c-483a-b54a-061b3a9223be"
+  })
   wait_for_rbac_before_key_operations = {
     create = "60s"
   }
@@ -235,6 +243,9 @@ resource "azurerm_key_vault_secret" "admin_ssh_key" {
   depends_on = [
     module.avm_res_keyvault_vault
   ]
+  tags = {
+    yor_trace = "959c5b1e-a5ab-43a8-90d3-d278c4597109"
+  }
 }
 
 resource "tls_private_key" "this_2" {
@@ -250,6 +261,9 @@ resource "azurerm_key_vault_secret" "admin_ssh_key_2" {
   depends_on = [
     module.avm_res_keyvault_vault
   ]
+  tags = {
+    yor_trace = "1af170a3-1724-4e31-803b-cd745e152cc2"
+  }
 }
 
 resource "azurerm_disk_encryption_set" "this" {
@@ -257,7 +271,9 @@ resource "azurerm_disk_encryption_set" "this" {
   name                = module.naming.disk_encryption_set.name_unique
   resource_group_name = azurerm_resource_group.this_rg.name
   key_vault_key_id    = module.avm_res_keyvault_vault.keys_resource_ids.des_key.id
-  tags                = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "d8e55f3a-4fa8-4972-9d48-533e095964f2"
+  })
 
   identity {
     type         = "UserAssigned"

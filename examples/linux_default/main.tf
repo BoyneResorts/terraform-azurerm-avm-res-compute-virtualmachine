@@ -62,7 +62,9 @@ resource "random_integer" "zone_index" {
 resource "azurerm_resource_group" "this_rg" {
   location = local.deployment_region
   name     = module.naming.resource_group.name_unique
-  tags     = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "b607f41e-f751-41b4-845d-a4682c5dc7b6"
+  })
 }
 
 module "vm_sku" {
@@ -169,7 +171,9 @@ module "avm_res_keyvault_vault" {
       principal_id               = data.azurerm_client_config.current.object_id
     }
   }
-  tags = local.tags
+  tags = merge(local.tags, {
+    yor_trace = "0ef56a2f-3542-4025-953c-64e1078a92b9"
+  })
   wait_for_rbac_before_secret_operations = {
     create = "60s"
   }
